@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fraud-risk-mlops"
+version = "0.1.0"
+description = "Fraud Risk Prediction & MLOps Monitoring Engine"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26,<3.0",
+    "pandas>=2.2,<3.0",
+    "scikit-learn>=1.5,<2.0",
+    "lightgbm>=4.5,<5.0",
+    "xgboost>=2.1,<4.0",
+    "shap>=0.46,<1.0",
+    "mlflow>=3.0,<4.0",
+    "evidently>=0.7.0,<1.0",
+    "fastapi>=0.115,<1.0",
+    "uvicorn[standard]>=0.32,<1.0",
+    "pydantic>=2.9,<3.0",
+    "pydantic-settings>=2.6,<3.0",
+    "python-dotenv>=1.0,<2.0",
+    "kagglehub>=0.3,<1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3,<9.0",
+    "httpx2>=2.0,<3.0",
+    "ruff>=0.8,<1.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["src*", "app*", "monitoring*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-v"
+filterwarnings = [
+    "ignore:numpy\\.core is deprecated:DeprecationWarning:evidently\\.legacy\\.tests\\.utils",
+    "ignore:divide by zero encountered in divide:RuntimeWarning:scipy\\.stats\\._stats_py",
+]
